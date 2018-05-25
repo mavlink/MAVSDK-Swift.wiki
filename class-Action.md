@@ -10,7 +10,7 @@ The remainder of this documentation assumes that you have already imported the A
 
 ****METHODS****
 
-* arm()
+* [arm()](#arm)
 * disarm()
 * takeoff()
 * kill()
@@ -24,7 +24,7 @@ The remainder of this documentation assumes that you have already imported the A
 
 
 ***
-### Arm()
+### Arm() <a id="arm"></a>
 
 Arms the vehicle on the specified address and port.
 This method is a Completable (an object that either emits a completion event or an error).
