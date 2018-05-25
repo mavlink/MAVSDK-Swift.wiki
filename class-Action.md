@@ -21,3 +21,24 @@ The remainder of this documentation assumes that you have already imported the A
 * setTakeoffAltitude()
 * getMaximumSpeed()
 * setMaximumSpeed()
+
+
+***
+### Arm()
+
+Arms the vehicle on the specified address and port.
+This method is a Completable (an object that either emits a completion event or an error).
+
+To subscribe to the arm() action.
+`let action = Action(address: "localhost", port: 50051)
+ sleep(5) // this is a hack for this prototype
+ action.arm().subscribe()`
+
+Users can alternatively supply callbacks for completion and/or error events as shown:
+ `let action = Action(address: "localhost", port: 50051)
+ let myRoutine = action.arm()
+    .do(onError: { error in print("Arming failed") },
+     onCompleted: { print("Arming succeeded") })
+ _ = myRoutine.subscribe()`
+
+The default error is a string: "Cannot arm: actionResult.result"
