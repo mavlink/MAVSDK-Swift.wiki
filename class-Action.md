@@ -19,10 +19,10 @@ core.connect()
 * [returnToLaunch()](#return-to-launch)
 * [transitionToFixedWing()](#transition-to-fixed-wing)
 * [transitionToMulticopter()](#transition-to-multicopter)
-* getTakeoffAltitude()
-* setTakeoffAltitude()
-* getMaximumSpeed()
-* setMaximumSpeed()
+* [getTakeoffAltitude()](#get-takeoff-altitude)
+* [setTakeoffAltitude()](#set-takeoff-altitude)
+* [getMaximumSpeed()](#get-maximum-speed)
+* [setMaximumSpeed()](#set-maximum-speed)
 
 
 ***
@@ -216,3 +216,55 @@ Users can alternatively supply callbacks for completion and/or error events as s
  ```
 
 The default error is a string: "Cannot TransitionToMulticopter: actionResult.result"
+
+***
+### GetTakeoffAltitude() <a id="get-takeoff-altitude"></a>
+
+GetTakeoffAltitude the vehicle on the specified address and port.
+This method is a Single (an object that either emits exactly one element or an error).
+
+`returned value: getTakeoffAltitudeResponse.altitudeM`
+
+To subscribe to the getTakeoffAltitude() action.
+ ```
+ let action = Action(address: "localhost", port: 50051)
+ sleep(5) // this is a hack for this prototype
+ action.getTakeoffAltitude().subscribe()
+ ```
+
+Users can alternatively supply callbacks for completion and/or error events as shown:
+  ```
+ let action = Action(address: "localhost", port: 50051)
+ let myRoutine = action.getTakeoffAltitude()
+    .do(onError: { error in print("GetTakeoffAltitude failed") },
+     onCompleted: { print("GetTakeoffAltitude succeeded") })
+ _ = myRoutine.subscribe()
+ ```
+
+The default error is a string: "Cannot GetTakeoffAltitude: actionResult.result"
+
+***
+### SetTakeoffAltitude() <a id="set-takeoff-altitude"></a>
+
+SetTakeoffAltitude the vehicle on the specified address and port.
+This method is a Completable (an object that either emits a completion event or an error).
+
+`param altitude: Float`
+
+To subscribe to the setTakeoffAltitude() action.
+ ```
+ let action = Action(address: "localhost", port: 50051)
+ sleep(5) // this is a hack for this prototype
+ action.setTakeoffAltitude(20.0).subscribe()
+ ```
+
+Users can alternatively supply callbacks for completion and/or error events as shown:
+  ```
+ let action = Action(address: "localhost", port: 50051)
+ let myRoutine = action.setTakeoffAltitude(20.0)
+    .do(onError: { error in print("SetTakeoffAltitude failed") },
+     onCompleted: { print("SetTakeoffAltitude succeeded") })
+ _ = myRoutine.subscribe()
+ ```
+
+The default error is a string: "Cannot SetTakeoffAltitude: actionResult.result"
