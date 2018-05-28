@@ -168,3 +168,51 @@ Users can alternatively supply callbacks for completion and/or error events as s
  ```
 
 The default error is a string: "Cannot return to launch: actionResult.result"
+
+***
+### TransitionToFixedWing() <a id="transition-to-fixed-wing"></a>
+
+TransitionToFixedWing the vehicle on the specified address and port.
+This method is a Completable (an object that either emits a completion event or an error).
+
+To subscribe to the transitionToFixedWing() action.
+ ```
+ let action = Action(address: "localhost", port: 50051)
+ sleep(5) // this is a hack for this prototype
+ action.transitionToFixedWing().subscribe()
+ ```
+
+Users can alternatively supply callbacks for completion and/or error events as shown:
+  ```
+ let action = Action(address: "localhost", port: 50051)
+ let myRoutine = action.transitionToFixedWing()
+    .do(onError: { error in print("TransitionToFixedWing failed") },
+     onCompleted: { print("TransitionToFixedWing succeeded") })
+ _ = myRoutine.subscribe()
+ ```
+
+The default error is a string: "Cannot TransitionToFixedWing: actionResult.result"
+
+***
+### TransitionToMulticopter() <a id="transition-to-multicopter"></a>
+
+TransitionToMulticopter the vehicle on the specified address and port.
+This method is a Completable (an object that either emits a completion event or an error).
+
+To subscribe to the transitionToMulticopter() action.
+ ```
+ let action = Action(address: "localhost", port: 50051)
+ sleep(5) // this is a hack for this prototype
+ action.transitionToMulticopter().subscribe()
+ ```
+
+Users can alternatively supply callbacks for completion and/or error events as shown:
+  ```
+ let action = Action(address: "localhost", port: 50051)
+ let myRoutine = action.transitionToMulticopter()
+    .do(onError: { error in print("TransitionToMulticopter failed") },
+     onCompleted: { print("TransitionToMulticopter succeeded") })
+ _ = myRoutine.subscribe()
+ ```
+
+The default error is a string: "Cannot TransitionToMulticopter: actionResult.result"
