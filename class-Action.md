@@ -16,9 +16,9 @@ core.connect()
 * [takeoff()](#takeoff)
 * [land()](#land)
 * [kill()](#kill)
-* returnToLaunch()
-* transitionToFixedWing()
-* transitionToMulticopter()
+* [returnToLaunch()](#return-to-launch)
+* [transitionToFixedWing()](#transition-to-fixed-wing)
+* [transitionToMulticopter()](#transition-to-multicopter)
 * getTakeoffAltitude()
 * setTakeoffAltitude()
 * getMaximumSpeed()
@@ -120,3 +120,51 @@ Users can alternatively supply callbacks for completion and/or error events as s
  ```
 
 The default error is a string: "Cannot land: actionResult.result"
+
+***
+### Kill() <a id="kill"></a>
+
+Kill the vehicle on the specified address and port.
+This method is a Completable (an object that either emits a completion event or an error).
+
+To subscribe to the kill() action.
+ ```
+ let action = Action(address: "localhost", port: 50051)
+ sleep(5) // this is a hack for this prototype
+ action.kill().subscribe()
+ ```
+
+Users can alternatively supply callbacks for completion and/or error events as shown:
+  ```
+ let action = Action(address: "localhost", port: 50051)
+ let myRoutine = action.kill()
+    .do(onError: { error in print("Kill failed") },
+     onCompleted: { print("Kill succeeded") })
+ _ = myRoutine.subscribe()
+ ```
+
+The default error is a string: "Cannot kill: actionResult.result"
+
+***
+### ReturnToLaunch() <a id="return-to-launch"></a>
+
+ReturnToLaunch the vehicle on the specified address and port.
+This method is a Completable (an object that either emits a completion event or an error).
+
+To subscribe to the returnToLaunch() action.
+ ```
+ let action = Action(address: "localhost", port: 50051)
+ sleep(5) // this is a hack for this prototype
+ action.returnToLaunch().subscribe()
+ ```
+
+Users can alternatively supply callbacks for completion and/or error events as shown:
+  ```
+ let action = Action(address: "localhost", port: 50051)
+ let myRoutine = action.returnToLaunch()
+    .do(onError: { error in print("Return to launch failed") },
+     onCompleted: { print("Return to launch succeeded") })
+ _ = myRoutine.subscribe()
+ ```
+
+The default error is a string: "Cannot return to launch: actionResult.result"
