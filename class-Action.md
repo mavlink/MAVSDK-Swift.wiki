@@ -13,8 +13,9 @@ core.connect()
 
 * [arm()](#arm)
 * [disarm()](#disarm)
-* takeoff()
-* kill()
+* [takeoff()](#takeoff)
+* [land()](#land)
+* [kill()](#kill)
 * returnToLaunch()
 * transitionToFixedWing()
 * transitionToMulticopter()
@@ -71,3 +72,51 @@ Users can alternatively supply callbacks for completion and/or error events as s
  ```
 
 The default error is a string: "Cannot disarm: actionResult.result"
+
+***
+### Takeoff() <a id="takeoff"></a>
+
+Takeoff the vehicle on the specified address and port.
+This method is a Completable (an object that either emits a completion event or an error).
+
+To subscribe to the takeoff() action.
+ ```
+ let action = Action(address: "localhost", port: 50051)
+ sleep(5) // this is a hack for this prototype
+ action.disarm().subscribe()
+ ```
+
+Users can alternatively supply callbacks for completion and/or error events as shown:
+  ```
+ let action = Action(address: "localhost", port: 50051)
+ let myRoutine = action.takeoff()
+    .do(onError: { error in print("Takeoff failed") },
+     onCompleted: { print("Takeoff succeeded") })
+ _ = myRoutine.subscribe()
+ ```
+
+The default error is a string: "Cannot takeoff: actionResult.result"
+
+***
+### Land() <a id="land"></a>
+
+Land the vehicle on the specified address and port.
+This method is a Completable (an object that either emits a completion event or an error).
+
+To subscribe to the land() action.
+ ```
+ let action = Action(address: "localhost", port: 50051)
+ sleep(5) // this is a hack for this prototype
+ action.land().subscribe()
+ ```
+
+Users can alternatively supply callbacks for completion and/or error events as shown:
+  ```
+ let action = Action(address: "localhost", port: 50051)
+ let myRoutine = action.land()
+    .do(onError: { error in print("Land failed") },
+     onCompleted: { print("Land succeeded") })
+ _ = myRoutine.subscribe()
+ ```
+
+The default error is a string: "Cannot land: actionResult.result"
