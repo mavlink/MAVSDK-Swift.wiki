@@ -12,7 +12,7 @@ core.connect()
 ****METHODS****
 
 * [arm()](#arm)
-* disarm()
+* [disarm()](#disarm)
 * takeoff()
 * kill()
 * returnToLaunch()
@@ -47,3 +47,27 @@ Users can alternatively supply callbacks for completion and/or error events as s
  ```
 
 The default error is a string: "Cannot arm: actionResult.result"
+
+***
+### Disarm() <a id="disarm"></a>
+
+Disarm the vehicle on the specified address and port.
+This method is a Completable (an object that either emits a completion event or an error).
+
+To subscribe to the disarm() action.
+ ```
+ let action = Action(address: "localhost", port: 50051)
+ sleep(5) // this is a hack for this prototype
+ action.disarm().subscribe()
+ ```
+
+Users can alternatively supply callbacks for completion and/or error events as shown:
+  ```
+ let action = Action(address: "localhost", port: 50051)
+ let myRoutine = action.disarm()
+    .do(onError: { error in print("Disarming failed") },
+     onCompleted: { print("Disarming succeeded") })
+ _ = myRoutine.subscribe()
+ ```
+
+The default error is a string: "Cannot disarm: actionResult.result"
