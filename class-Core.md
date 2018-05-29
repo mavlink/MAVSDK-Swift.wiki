@@ -13,3 +13,21 @@ core.connect()
 * [createDiscoverObservable()](#create-discover-observable)
 * [createTimeoutObservable()](#create-timeout-observable)
 * [createRunningPluginsObservable()](#create-running-plugins-observable)
+
+
+***
+### Connect() <a id="connect"></a>
+
+Connect the system
+
+### CreateDiscoverObservable() <a id="create-discover-observable"></a>
+
+Search for all devices
+
+### createTimeoutObservable() <a id="create-timeout-observable"></a>
+
+...
+
+### createRunningPluginsObservable() <a id="create-running-plugins-observable"></a>
+
+...
