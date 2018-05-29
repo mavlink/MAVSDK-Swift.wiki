@@ -24,10 +24,10 @@ Connect the system
 
 Search for all devices
 
-### createTimeoutObservable() <a id="create-timeout-observable"></a>
+### CreateTimeoutObservable() <a id="create-timeout-observable"></a>
 
 ...
 
-### createRunningPluginsObservable() <a id="create-running-plugins-observable"></a>
+### CreateRunningPluginsObservable() <a id="create-running-plugins-observable"></a>
 
 ...
