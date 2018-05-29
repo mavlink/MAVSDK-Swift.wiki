@@ -10,3 +10,6 @@ core.connect()
 ****METHODS****
 
 * [connect()](#connect)
+* [createDiscoverObservable()](#create-discover-observable)
+* [createTimeoutObservable()](#create-timeout-observable)
+* [createRunningPluginsObservable()](#create-running-plugins-observable)
