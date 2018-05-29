@@ -268,3 +268,55 @@ Users can alternatively supply callbacks for completion and/or error events as s
  ```
 
 The default error is a string: "Cannot SetTakeoffAltitude: actionResult.result"
+
+***
+### GetMaximumSpeed() <a id="get-maximum-speed"></a>
+
+GetMaximumSpeed the vehicle on the specified address and port.
+This method is a Single (an object that either emits exactly one element or an error).
+
+`returned value: getMaximumSpeedResponse.speedMS`
+
+To subscribe to the getMaximumSpeed() action.
+ ```
+ let action = Action(address: "localhost", port: 50051)
+ sleep(5) // this is a hack for this prototype
+ action.getMaximumSpeed().subscribe()
+ ```
+
+Users can alternatively supply callbacks for completion and/or error events as shown:
+  ```
+ let action = Action(address: "localhost", port: 50051)
+ let myRoutine = action.getMaximumSpeed()
+    .do(onError: { error in print("GetMaximumSpeed failed") },
+     onCompleted: { print("GetMaximumSpeed succeeded") })
+ _ = myRoutine.subscribe()
+ ```
+
+The default error is a string: "Cannot GetMaximumSpeed: actionResult.result"
+
+***
+### SetMaximumSpeed() <a id="set-maximum-speed"></a>
+
+SetMaximumSpeed the vehicle on the specified address and port.
+This method is a Completable (an object that either emits a completion event or an error).
+
+`param speed: Float`
+
+To subscribe to the setMaximumSpeed() action.
+ ```
+ let action = Action(address: "localhost", port: 50051)
+ sleep(5) // this is a hack for this prototype
+ action.setMaximumSpeed(20.0).subscribe()
+ ```
+
+Users can alternatively supply callbacks for completion and/or error events as shown:
+  ```
+ let action = Action(address: "localhost", port: 50051)
+ let myRoutine = action.setMaximumSpeed(20.0)
+    .do(onError: { error in print("SetMaximumSpeed failed") },
+     onCompleted: { print("SetMaximumSpeed succeeded") })
+ _ = myRoutine.subscribe()
+ ```
+
+The default error is a string: "Cannot SetMaximumSpeed: actionResult.result"
