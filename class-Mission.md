@@ -1,0 +1,1 @@
+The Mission class enables waypoint missions.
