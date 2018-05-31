@@ -60,7 +60,8 @@ This method is an Observable<Dronecode_SDK_Swift.PluginInfo>
 
 To subscribe to runningPluginsObservable().
 
-```let plugins = try core.runningPluginsObservable.toBlocking().toArray()
+```
+let plugins = try core.runningPluginsObservable.toBlocking().toArray()
 for plugin in plugins {
     if (plugin.name == name) {
         return
