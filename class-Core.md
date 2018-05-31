@@ -23,13 +23,15 @@ This method is a Completable (an object that either emits a completion event or 
 
 To subscribe to connect().
 
-```let core = Core()
-core.connect().toBlocking().materialize()```
-
+```
+let core = Core() 
+core.connect().toBlocking().materialize()
+```
 ### CreateDiscoverObservable() <a id="create-discover-observable"></a>
 
 Search for devices. It returns an UUID for the device connected.
-This method is an Observable<Uint64>
+This method is an Observable<Uint64>.
+
 To subscribe to createDiscoverObservable().
 
 ```let coreStatus: Observable<UInt64> = core.discoverObservable
@@ -43,7 +45,8 @@ To subscribe to createDiscoverObservable().
 ### CreateTimeoutObservable() <a id="create-timeout-observable"></a>
 
 Listen if the system is timeout. 
-This method is an Observable<Void>
+This method is an Observable<Void>.
+
 To subscribe to createTimeoutObservable().
 
 ```let coreTimeout: Observable<Void> = core.timeoutObservable
