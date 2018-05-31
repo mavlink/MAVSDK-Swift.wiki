@@ -10,9 +10,11 @@ core.connect()
 ****METHODS****
 
 * [connect()](#connect)
-* [createDiscoverObservable()](#create-discover-observable)
-* [createTimeoutObservable()](#create-timeout-observable)
-* [createRunningPluginsObservable()](#create-running-plugins-observable)
+
+****PROPERTIES****
+* [DiscoverObservable()](#create-discover-observable)
+* [TimeoutObservable()](#create-timeout-observable)
+* [RunningPluginsObservable()](#create-running-plugins-observable)
 
 
 ***
@@ -27,12 +29,12 @@ To subscribe to connect().
 let core = Core() 
 core.connect().toBlocking().materialize()
 ```
-### DiscoverObservable() <a id="create-discover-observable"></a>
+### DiscoverObservable <a id="create-discover-observable"></a>
 
 Search for devices. It returns an UUID for the device connected.
 This method is an Observable<Uint64>.
 
-To subscribe to discoverObservable().
+To subscribe to discoverObservable.
 
 ```
 let coreStatus: Observable<UInt64> = core.discoverObservable
@@ -43,19 +45,19 @@ let coreStatus: Observable<UInt64> = core.discoverObservable
  })
 ```
 
-### TimeoutObservable() <a id="create-timeout-observable"></a>
+### TimeoutObservable <a id="create-timeout-observable"></a>
 
 Listen if the system is timeout. 
 This method is an Observable<Void>.
 
-To subscribe to timeoutObservable().
+To subscribe to timeoutObservable.
 
 ```
 let coreTimeout: Observable<Void> = core.timeoutObservable
   _ = coreTimeout.subscribe({Void in print("Timeout of the system")})
 ```
 
-### RunningPluginsObservable() <a id="create-running-plugins-observable"></a>
+### RunningPluginsObservable <a id="create-running-plugins-observable"></a>
 
 Returns a list of plugins available (like Action, Telemetry, Camera, Gimbal).
 This method is an Observable<Dronecode_SDK_Swift.PluginInfo>
