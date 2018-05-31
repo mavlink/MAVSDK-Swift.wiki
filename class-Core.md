@@ -18,16 +18,39 @@ core.connect()
 ***
 ### Connect() <a id="connect"></a>
 
-Connect the system
+Connect the system.
+This method is a Completable (an object that either emits a completion event or an error).
+
+To subscribe to connect().
+
+```let core = Core()
+core.connect().toBlocking().materialize()```
 
 ### CreateDiscoverObservable() <a id="create-discover-observable"></a>
 
-Search for all devices
+Search for devices. It returns an UUID for the device connected.
+This method is an Observable<Uint64>
+To subscribe to createDiscoverObservable().
+
+```let coreStatus: Observable<UInt64> = core.discoverObservable
+  _ = coreStatus.subscribe(onNext: { uuid in
+    print("Uuid: \(uuid)")
+  }, onError: { error in
+    print("Error Discover \(error)")
+ })
+```
 
 ### CreateTimeoutObservable() <a id="create-timeout-observable"></a>
 
-...
+Listen if the system is timeout. 
+This method is an Observable<Void>
+To subscribe to createTimeoutObservable().
+
+```let coreTimeout: Observable<Void> = core.timeoutObservable
+  _ = coreTimeout.subscribe({Void in print("Timeout of the system")})
+```
 
 ### CreateRunningPluginsObservable() <a id="create-running-plugins-observable"></a>
 
-...
+Returns a list of plugins availables (like Action, Telemetry, Camera, Gimbal)
+This method is an Observable<Dronecode_SDK_Swift.PluginInfo>
