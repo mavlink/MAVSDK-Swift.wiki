@@ -34,7 +34,8 @@ This method is an Observable<Uint64>.
 
 To subscribe to discoverObservable().
 
-```let coreStatus: Observable<UInt64> = core.discoverObservable
+```
+let coreStatus: Observable<UInt64> = core.discoverObservable
   _ = coreStatus.subscribe(onNext: { uuid in
     print("Uuid: \(uuid)")
   }, onError: { error in
@@ -49,7 +50,8 @@ This method is an Observable<Void>.
 
 To subscribe to timeoutObservable().
 
-```let coreTimeout: Observable<Void> = core.timeoutObservable
+```
+let coreTimeout: Observable<Void> = core.timeoutObservable
   _ = coreTimeout.subscribe({Void in print("Timeout of the system")})
 ```
 
