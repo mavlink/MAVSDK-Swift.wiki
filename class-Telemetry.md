@@ -180,7 +180,20 @@ let cameraAttitudeEuler: Observable<Bool> = telemetry.cameraAttitudeEulerObserva
 
 ***
 ### GPSInfoObservable <a id="gpsinfo-observable"></a>
-* [GPSInfoObservable: RxSwift.Observable<Dronecode_SDK_Swift.GPSInfo>
+
+This method is an Observable<Dronecode_SDK_Swift.GPSInfo>
+
+To subscribe to GPSInfoObservable.
+
+```
+let telemetry = Telemetry(address: "localhost", port: 50051)
+let gpsInfoRequest: Observable<Bool> = telemetry.GPSInfoObservable
+        _ = gpsInfoRequest.subscribe(onNext: { gpsInfo in
+            print("GPSInfo numSatellites:\(gpsInfo.numSatellites),fixType:\(gpsInfo.fixType)")
+        }, onError: { error in
+            print("Error GPSInfoObservable method")
+        })
+```
 
 ***
 ### BatteryObservable <a id="battery-observable"></a>
