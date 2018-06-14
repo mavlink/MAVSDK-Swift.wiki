@@ -51,7 +51,7 @@ To subscribe to positionObservable.
 
 ```
 let telemetry = Telemetry(address: "localhost", port: 50051)
- let position: Observable<Position> = telemetry.positionObservable
+let position: Observable<Position> = telemetry.positionObservable
         _ = position.subscribe(onNext: { position in
           print("position lat:\(position.latitudeDeg) lng :\(position.longitudeDeg)")
         }, onError: { error in
@@ -62,31 +62,121 @@ let telemetry = Telemetry(address: "localhost", port: 50051)
 ***
 ### HomePositionObservable <a id="home-position-observable"></a>
 
- [homePositionObservable: RxSwift.Observable<Dronecode_SDK_Swift.Position>
+This method is an Observable<Dronecode_SDK_Swift.Position>
+
+To subscribe to homePositionObservable.
+
+```
+let telemetry = Telemetry(address: "localhost", port: 50051)
+let position: Observable<Position> = telemetry.homePositionObservable
+        _ = position.subscribe(onNext: { position in
+          print("home position lat:\(position.latitudeDeg) lng :\(position.longitudeDeg)")
+        }, onError: { error in
+            print("Error position")
+        })
+```
 
 ***
 ### InAirObservable <a id="inair-observable"></a>
-* [inAirObservable: RxSwift.Observable<Bool>
+
+This method is an Observable<Bool>
+
+To subscribe to inAirObservable.
+
+```
+let telemetry = Telemetry(address: "localhost", port: 50051)
+let inAir: Observable<Bool> = telemetry.inAirObservable
+        _ = inAir.subscribe(onNext: { isInAir in
+          print("Is in air: \(isInAir)")
+        }, onError: { error in
+            print("Error inAirObservable method")
+        })
+```
 
 ***
 ### ArmedObservable <a id="armed-observable"></a>
-* [armedObservable: RxSwift.Observable<Bool>
+
+This method is an Observable<Bool>
+
+To subscribe to ArmedObservable.
+
+```
+let telemetry = Telemetry(address: "localhost", port: 50051)
+let isArmed: Observable<Bool> = telemetry.ArmedObservable
+        _ = isArmed.subscribe(onNext: { armed in
+          print("Is armed \(armed)")
+        }, onError: { error in
+            print("Error isArmed method")
+        })
+```
 
 ***
 ### AttitudeQuaternionObservable <a id="attitude-quaternion-observable"></a>
-* [attitudeQuaternionObservable: RxSwift.Observable<Dronecode_SDK_Swift.Quaternion>
+
+This method is an Observable<Dronecode_SDK_Swift.Quaternion>
+
+To subscribe to attitudeQuaternionObservable.
+
+```
+let telemetry = Telemetry(address: "localhost", port: 50051)
+let attitudeQuaternion: Observable<Bool> = telemetry.attitudeQuaternionObservable
+        _ = attitudeQuaternion.subscribe(onNext: { attitude in
+          print("Attitude w:\(attitude.w),x:\(attitude.x),y:\(attitude.y),z:\(attitude.z)")
+        }, onError: { error in
+            print("Error attitudeQuaternionObservable method")
+        })
+```
 
 ***
 ### AttitudeEulerObservable <a id="attitude-euler-observable"></a>
-* [attitudeEulerObservable: RxSwift.Observable<Dronecode_SDK_Swift.EulerAngle>
+
+This method is an Observable<Dronecode_SDK_Swift.EulerAngle>
+
+To subscribe to attitudeEulerObservable.
+
+```
+let telemetry = Telemetry(address: "localhost", port: 50051)
+let attitudeEuler: Observable<Bool> = telemetry.attitudeEulerObservable
+        _ = attitudeEuler.subscribe(onNext: { attitude in
+            print("Attitude rollDeg:\(attitude.rollDeg),pitchDeg:\(attitude.pitchDeg),yawDeg:\(attitude.yawDeg)")
+        }, onError: { error in
+            print("Error attitudeEulerObservable method")
+        })
+```
 
 ***
 ### CameraAttitudeQuaternionObservable <a id="cam-attitude-quaternion-observable"></a>
-* [cameraAttitudeQuaternionObservable: RxSwift.Observable<Dronecode_SDK_Swift.Quaternion>
+
+This method is an Observable<Dronecode_SDK_Swift.Quaternion>
+
+To subscribe to cameraAttitudeQuaternionObservable.
+
+```
+let telemetry = Telemetry(address: "localhost", port: 50051)
+let cameraAttitudeQuaternion: Observable<Bool> = telemetry.cameraAttitudeQuaternionObservable
+        _ = cameraAttitudeQuaternion.subscribe(onNext: { attitude in
+          print("Attitude camera w:\(attitude.w),x:\(attitude.x),y:\(attitude.y),z:\(attitude.z)")
+        }, onError: { error in
+            print("Error cameraAttitudeQuaternion method")
+        })
+```
 
 ***
 ### CameraAttitudeEulerObservable <a id="cam-attitude-euler-observable"></a>
-* [cameraAttitudeEulerObservable: RxSwift.Observable<Dronecode_SDK_Swift.EulerAngle>
+
+This method is an Observable<Dronecode_SDK_Swift.EulerAngle>
+
+To subscribe to cameraAttitudeEulerObservable.
+
+```
+let telemetry = Telemetry(address: "localhost", port: 50051)
+let cameraAttitudeEuler: Observable<Bool> = telemetry.cameraAttitudeEulerObservable
+        _ = cameraAttitudeEuler.subscribe(onNext: { attitude in
+            print("Attitude camera rollDeg:\(attitude.rollDeg),pitchDeg:\(attitude.pitchDeg),yawDeg:\(attitude.yawDeg)")
+        }, onError: { error in
+            print("Error cameraAttitudeEulerObservable method")
+        })
+```
 
 ***
 ### GPSInfoObservable <a id="gpsinfo-observable"></a>
